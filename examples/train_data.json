@@ -1,0 +1,16 @@
+[
+  {
+    "image": "images/page_001.png",
+    "conversations": [
+      {"from": "human", "value": "<image> Summarize this invoice and output key totals."},
+      {"from": "gpt", "value": "The invoice total is 12,430 USD and due date is Jan 20."}
+    ]
+  },
+  {
+    "video": "videos/case_07.mp4",
+    "conversations": [
+      {"from": "human", "value": "<video> What anomaly happened around 00:12?"},
+      {"from": "gpt", "value": "A forklift enters a restricted zone near 00:12."}
+    ]
+  }
+]

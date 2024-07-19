@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlm-finetune-recipes"
+version = "0.1.0"
+description = "Minimal planning and validation utilities for multimodal LoRA/QLoRA finetuning"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "かき氷" }]
+
+[project.scripts]
+vlm-recipe = "vlm_finetune_recipes.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
