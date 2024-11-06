@@ -11,6 +11,7 @@ class TrainPlan:
     gradient_accumulation_steps: int
     use_flash_attn: bool
     expected_effective_batch: int
+    estimated_tokens_per_step: int
 
 
 def suggest_plan(model_family: str, gpu_mem_gb: int, target: str = "effective") -> TrainPlan:
@@ -36,8 +37,11 @@ def suggest_plan(model_family: str, gpu_mem_gb: int, target: str = "effective") 
 
     if target == "fast":
         grad_acc = max(1, grad_acc // 2)
+    elif target == "stable":
+        grad_acc = grad_acc + 4
 
     effective = batch * grad_acc
+    estimated_tokens = effective * 2048
     return TrainPlan(
         model_family=model_family,
         strategy=strategy,
@@ -45,6 +49,7 @@ def suggest_plan(model_family: str, gpu_mem_gb: int, target: str = "effective") 
         gradient_accumulation_steps=grad_acc,
         use_flash_attn=gpu_mem_gb >= 24,
         expected_effective_batch=effective,
+        estimated_tokens_per_step=estimated_tokens,
     )
 
 

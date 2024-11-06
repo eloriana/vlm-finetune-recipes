@@ -32,14 +32,17 @@ vlm-recipe validate --data examples/train_data.json
 vlm-recipe plan \
   --model-family qwen2-vl-7b \
   --gpu-mem-gb 24 \
-  --target effective
+  --target stable
 
 # 3) render a command template
 vlm-recipe render \
   --model-family qwen2-vl-7b \
   --gpu-mem-gb 24 \
+  --target fast \
   --output /tmp/train_cmd.sh
 ```
+
+`plan` output includes an estimated `tokens_per_step` proxy for budgeting.
 
 ## Included recipe templates
 
