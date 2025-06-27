@@ -18,3 +18,17 @@ def test_invalid_dataset() -> None:
     bad = [{"conversations": [{"from": "gpt", "value": "hello"}]}]
     issues = validate_dataset(bad)
     assert issues
+
+
+def test_invalid_turn_order() -> None:
+    bad = [
+        {
+            "image": "x.png",
+            "conversations": [
+                {"from": "human", "value": "question"},
+                {"from": "human", "value": "another question"},
+            ],
+        }
+    ]
+    issues = validate_dataset(bad)
+    assert any("expected role=gpt" in item for item in issues)

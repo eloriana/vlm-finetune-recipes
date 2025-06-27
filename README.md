@@ -52,3 +52,5 @@ vlm-recipe render \
 ## License
 
 MIT
+
+Validation checks include modality presence, role alternation, and empty-turn detection.

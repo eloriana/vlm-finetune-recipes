@@ -23,6 +23,13 @@ def validate_conversation_sample(sample: dict[str, Any]) -> list[str]:
         if not isinstance(turn.get("value"), str) or not turn.get("value", "").strip():
             errors.append(f"turn {idx} has empty value")
 
+    expected = "human"
+    for idx, turn in enumerate(convs):
+        role = turn.get("from")
+        if role != expected:
+            errors.append(f"turn {idx} expected role={expected}, got {role}")
+        expected = "gpt" if expected == "human" else "human"
+
     if convs[0].get("from") != "human":
         errors.append("first turn must come from human")
 
