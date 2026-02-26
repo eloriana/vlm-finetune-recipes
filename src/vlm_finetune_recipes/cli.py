@@ -34,6 +34,15 @@ def cmd_render(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_compare(args: argparse.Namespace) -> int:
+    rows = []
+    for mem in args.gpu_mem_gb:
+        plan = suggest_plan(args.model_family, int(mem), args.target)
+        rows.append(plan.__dict__)
+    print(json.dumps(rows, ensure_ascii=False, indent=2))
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Multimodal finetuning planner")
     sub = parser.add_subparsers(required=True)
@@ -56,6 +65,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_render.add_argument("--output-dir", default="outputs/run1")
     p_render.add_argument("--output", required=True)
     p_render.set_defaults(func=cmd_render)
+
+    p_compare = sub.add_parser("compare")
+    p_compare.add_argument("--model-family", required=True)
+    p_compare.add_argument("--gpu-mem-gb", required=True, nargs="+", type=int)
+    p_compare.add_argument("--target", choices=["effective", "fast", "stable"], default="effective")
+    p_compare.set_defaults(func=cmd_compare)
 
     return parser
 

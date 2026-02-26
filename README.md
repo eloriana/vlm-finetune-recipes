@@ -40,6 +40,12 @@ vlm-recipe render \
   --gpu-mem-gb 24 \
   --target fast \
   --output /tmp/train_cmd.sh
+
+# 4) compare plans across hardware tiers
+vlm-recipe compare \
+  --model-family qwen2-vl-7b \
+  --gpu-mem-gb 12 24 48 \
+  --target effective
 ```
 
 `plan` output includes an estimated `tokens_per_step` proxy for budgeting.
